@@ -2,6 +2,9 @@ import { createBrowserRouter } from "react-router-dom";
 import SelecaoCliente from "../paginas/Cadastro/SelecaoCliente";
 import LayoutBaseCadastro from "../paginas/Cadastro/LayoutBaseCadastro";
 import LayoutBase from "../paginas/LayoutBase";
+import Interesses from "../paginas/Cadastro/Interesses";
+import DadosPessoais from "../paginas/Cadastro/DadosPessoais";
+import Concluido from "../paginas/Cadastro/Concluido";
 
  const router = createBrowserRouter([
     {
@@ -18,15 +21,15 @@ import LayoutBase from "../paginas/LayoutBase";
                     },
                     {
                         path: "interesses",
-                        element: <h1>Cadastro de cliente</h1>,
+                        element: <Interesses />,
                     },
                     {
                         path: 'dados-pessoais',
-                        element: <h1> Dados Pessoais</h1>
+                        element: <DadosPessoais />
                     },
                     {
                         path: 'concluido',
-                        element: <h1> Concluído </h1>
+                        element: <Concluido />
                     }
                 ],
             },
