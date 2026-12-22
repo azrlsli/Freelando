@@ -1,6 +1,8 @@
-import { createContext, useState } from "react";
+import { createContext, useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const usuarioInicial = {
+  perfil: '',
   interesse: "",
   nomeCompleto: "",
   uf: "",
@@ -12,6 +14,7 @@ const usuarioInicial = {
 
 export const CadastroUsuarioContext = createContext({
   usuario: usuarioInicial,
+  erros: {},
   setPerfil: () => null,
   setInteresse: () => null,
   setNomeCompleto: () => null,
@@ -20,9 +23,18 @@ export const CadastroUsuarioContext = createContext({
   setEmail: () => null,
   setSenha: () => null,
   setSenhaConfirmada: () => null,
+  submeterUsuario: () => null,
+  possoSelecionarInteresse: () => null
 });
 
+export const useCadastroUsuarioContext = () => {
+  return useContext(CadastroUsuarioContext);
+}
+
 export const CadastroUsuarioProvider = ({ children }) => {
+
+  const navegar = useNavigate()
+
   const [usuario, setUsuario] = useState(usuarioInicial);
 
   const setPerfil = (perfil) => {
@@ -90,6 +102,18 @@ export const CadastroUsuarioProvider = ({ children }) => {
     });
   };
 
+  const submeterUsuario = () => {
+    // if (usuario.senha.length < 8){
+
+    // }
+    console.log(usuario)
+    navegar('/cadastro/concluido')
+  }
+
+  const possoSelecionarInteresse = () => {
+    return !!usuario.perfil
+  }
+
   const contexto = {
     usuario,
     setPerfil,
@@ -100,6 +124,8 @@ export const CadastroUsuarioProvider = ({ children }) => {
     setEmail,
     setSenha,
     setSenhaConfirmada,
+    submeterUsuario,
+    possoSelecionarInteresse
   };
 
   return (
